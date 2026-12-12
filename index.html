@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <header>
  <a class="brand" href="#home"><img src="logo.svg" alt="테라볼트 홈"></a>
- <nav><a href="#home">홈</a><a href="#notice">공지사항</a><a href="#board">커뮤니티</a><a href="#report">핵 신고</a></nav>
+ <nav><a href="#home">홈</a><a href="#guide">가이드</a><a href="#updates">업데이트</a><a href="#notice">공지사항</a><a href="#board">커뮤니티</a><a href="#report">핵 신고</a></nav>
  <div class="me"><button id="loginBtn" class="ghost">로그인</button><span id="who" hidden></span></div>
 </header>
 
@@ -50,6 +50,91 @@
   <p>받은 exe를 실행하면 바로 시작됩니다. 서명되지 않은 테스트 빌드라 Windows SmartScreen이 뜨면 <b>추가 정보 → 실행</b>을 누르세요. AI 대전은 로그인 없이 할 수 있고, 온라인 매칭은 이 사이트와 같은 계정으로 로그인합니다.</p>
   <p>조작: WASD 이동 · V 시점 전환 · 우클릭 조준 · B 상점 · Tab 전적 · F1 조작법 · F11 전체 화면</p>
  </details>
+</section>
+
+
+<section data-view="guide" hidden>
+ <div class="pagehead"><div class="kicker">FIELD GUIDE</div><h2>신병 가이드</h2><p class="muted">처음 접속부터 본진 점령까지, 순서대로 따라오세요. 수치는 업데이트에 따라 바뀔 수 있습니다.</p></div>
+ <div class="guide">
+ <aside class="toc"><a href="#g1">1. 설치와 첫 실행</a><a href="#g2">2. 기본 조작</a><a href="#g3">3. 거점전 규칙</a><a href="#g4">4. 코인과 상점</a><a href="#g5">5. 사격 기술</a><a href="#g6">6. 수류탄·연막탄</a><a href="#g7">7. 화면 읽는 법</a><a href="#g8">8. 온라인 매칭</a><a href="#g9">9. 문제 해결</a></aside>
+ <div class="steps">
+ <article id="g1"><span class="no">01</span><h3>설치와 첫 실행</h3>
+  <ol><li>로그인한 뒤 홈의 <b>Windows 다운로드</b>로 exe를 받습니다. 설치 없이 바로 실행됩니다.</li>
+  <li>서명되지 않은 테스트 빌드라 SmartScreen 경고가 뜨면 <b>추가 정보 → 실행</b>을 누릅니다.</li>
+  <li>첫 실행에서 언어를 고르면 짧은 스토리와 <b>기초 훈련</b>이 시작됩니다. 훈련을 끝내면 로비로 이동합니다.</li>
+  <li>F11 또는 Alt+Enter로 전체 화면, Esc에서 감도와 그래픽을 바꿀 수 있습니다.</li></ol></article>
+ <article id="g2"><span class="no">02</span><h3>기본 조작</h3>
+  <div class="keys">
+  <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>이동</span></div>
+  <div><kbd>Shift</kbd><span>달리기</span></div>
+  <div><kbd>Space</kbd><span>점프 · 낮은 벽 넘기</span></div>
+  <div><kbd>C</kbd><span>앉기</span></div>
+  <div><kbd>Z</kbd><span>엎드리기</span></div>
+  <div><kbd>좌클릭</kbd><span>사격 · 투척</span></div>
+  <div><kbd>우클릭 짧게</kbd><span>스코프 조준 (다시 누르면 해제)</span></div>
+  <div><kbd>우클릭 길게</kbd><span>어깨 견착 (떼면 해제)</span></div>
+  <div><kbd>R</kbd><span>재장전 · 수류탄 핀 뽑기</span></div>
+  <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd><span>주무기 · 권총 · 수류탄 · 연막탄</span></div>
+  <div><kbd>Q</kbd><kbd>E</kbd><span>좌우 기울이기</span></div>
+  <div><kbd>F</kbd><span>떨어진 총 줍기</span></div>
+  <div><kbd>V</kbd><span>1인칭 ↔ 3인칭</span></div>
+  <div><kbd>B</kbd><span>상점 (우리 진영 안)</span></div>
+  <div><kbd>Tab</kbd><span>전적</span></div>
+  <div><kbd>F1</kbd><span>조작 도움말</span></div>
+  </div></article>
+ <article id="g3"><span class="no">03</span><h3>거점전 규칙</h3>
+  <p>팀마다 <b>거점 2개와 본진 1개</b>가 있습니다. 전선은 <b>1번 거점 → 2번 거점 → 본진</b> 순서로만 열립니다.</p>
+  <ul><li><b>점령:</b> 상대 거점 원 안에 서 있으면 게이지가 오릅니다. 혼자 30초.</li>
+  <li><b>인원 보너스:</b> 1명 ×1, 2명 ×1.5, 3명 ×2, 4명 ×2.5, 5명 ×3.</li>
+  <li><b>교전 중:</b> 양 팀이 함께 있으면 게이지가 멈춥니다. 주인 팀이 들어오면 게이지가 되돌아갑니다.</li>
+  <li><b>확보:</b> 한 번 빼앗긴 거점은 <b>되찾을 수 없습니다.</b> 게이지가 오를 때 막아야 합니다.</li>
+  <li><b>본진:</b> 상대 거점 두 곳을 모두 뺏으면 열리고, 한 명만 들어가도 점령이 시작됩니다. 점령하면 즉시 승리.</li>
+  <li><b>시간 종료(10분):</b> 확보 거점이 많은 팀 승리. 같으면 최대 2분 연장전, 먼저 점령한 팀이 이깁니다.</li>
+  <li><b>부활:</b> 죽으면 6초 뒤 본진에서 부활. 체력 100, 5초간 안 맞으면 회복됩니다.</li></ul>
+  <p class="tip">화면의 앰버색 <b>공격</b> 표시가 지금 뺏을 거점, <b>방어</b>가 지킬 거점입니다. 빨갛게 깜빡이면 공격받는 중입니다.</p></article>
+ <article id="g4"><span class="no">04</span><h3>코인과 상점</h3>
+  <p>코인은 판마다 새로 시작합니다. 시작 800 코인.</p>
+  <table><tr><th>획득</th><th>코인</th></tr><tr><td>처치</td><td>+150</td></tr><tr><td>헤드샷 처치</td><td>+350</td></tr><tr><td>점령 완료 시 거점 안</td><td>+300</td></tr><tr><td>거점을 잃을 때 (연속이면 증가)</td><td>+300 → 450 → 600 → 750</td></tr></table>
+  <table><tr><th>무기</th><th>가격</th><th>특징</th></tr>
+  <tr><td>글록</td><td>기본</td><td>17발, 빠른 연사</td></tr><tr><td>USP</td><td>400</td><td>정확한 권총</td></tr><tr><td>데저트 이글</td><td>900</td><td>강하지만 반동 큼</td></tr>
+  <tr><td>SMG</td><td>900</td><td>근거리 연사</td></tr><tr><td>샷건</td><td>1100</td><td>근거리 최강</td></tr>
+  <tr><td>M4</td><td>1600</td><td>안정적인 반동</td></tr><tr><td>AK47</td><td>1700</td><td>높은 데미지</td></tr>
+  <tr><td>DMR</td><td>2100</td><td>반자동 중거리</td></tr><tr><td>M24</td><td>2800</td><td>볼트액션 저격</td></tr><tr><td>AWP</td><td>3800</td><td>가장 강력</td></tr></table>
+  <p>스코프(레드닷 200 ~ 8배율 1000)와 파츠(보정기 400, 손잡이 300, 대용량 탄창 350)는 주무기에 붙습니다. <b>죽으면 산 장비는 사라지고</b> 코인은 남습니다.</p></article>
+ <article id="g5"><span class="no">05</span><h3>사격 기술</h3>
+  <ul><li><b>초탄:</b> 조준한 채 0.3초 쉬고 쏘면 첫 발은 조준점 그대로 갑니다.</li>
+  <li><b>반동 제어:</b> 연사 초반엔 위로, 이후 좌우로 튑니다. 마우스를 아래로 당기세요.</li>
+  <li><b>자세:</b> 앉으면 반동 80%, 엎드리면 55%로 줄어듭니다.</li>
+  <li><b>헤드샷:</b> 데미지 2~2.5배. 노란 히트마커로 확인할 수 있습니다.</li>
+  <li><b>기울이기:</b> Q/E로 엄폐물 밖으로 몸을 조금만 내밀고 쏩니다.</li>
+  <li><b>탄약:</b> 쓰러진 적의 탄약 상자에 닿으면 예비 탄약이 채워집니다.</li></ul></article>
+ <article id="g6"><span class="no">06</span><h3>수류탄 · 연막탄</h3>
+  <ol><li>3(세열) 또는 4(연막)로 듭니다. 종류별 최대 3개.</li>
+  <li><b>R</b>로 핀을 뽑으면 남은 시간이 표시됩니다. 세열 5초, 연막 2초.</li>
+  <li><b>좌클릭</b>으로 던집니다. 들고 있는 동안 궤적이 보입니다.</li>
+  <li>너무 오래 쥐면 손에서 터집니다. 내 수류탄에는 나도 다칩니다.</li></ol>
+  <p class="tip">연막 너머로는 AI도 나를 보지 못합니다. 거점 진입 직전에 던지면 효과적입니다.</p></article>
+ <article id="g7"><span class="no">07</span><h3>화면 읽는 법</h3>
+  <ul><li><b>위 가운데:</b> 전선 순서대로 거점 상태, 남은 시간, 확보 점수. 자물쇠는 아직 공격할 수 없는 곳.</li>
+  <li><b>왼쪽 위:</b> 미니맵. 총을 쏜 적은 빨간 점으로 표시됩니다.</li>
+  <li><b>오른쪽 위:</b> 킬 수, 코인, 킬로그.</li>
+  <li><b>아래:</b> 왼쪽은 체력과 자세, 오른쪽은 무기와 탄약.</li>
+  <li><b>가장자리 빨간 표시:</b> 피격 방향.</li></ul></article>
+ <article id="g8"><span class="no">08</span><h3>온라인 매칭</h3>
+  <ol><li>로비의 일반전에서 <b>매치 찾기</b>를 누르고 이 사이트 계정으로 로그인합니다.</li>
+  <li>두 명 이상 모이면 12초 동안 추가 참가자를 받고, 빈자리는 AI가 채웁니다. 10명이면 즉시 시작.</li>
+  <li>P2P 연결이라 상대에게 IP가 보일 수 있고, 호스트가 나가면 경기가 끝납니다.</li></ol></article>
+ <article id="g9"><span class="no">09</span><h3>문제 해결</h3>
+  <dl><dt>실행이 안 돼요</dt><dd>SmartScreen에서 추가 정보 → 실행. 백신이 막으면 예외에 추가하세요.</dd>
+  <dt>프레임이 낮아요</dt><dd>Esc → 그래픽에서 품질을 낮추고 그래픽 드라이버를 최신으로 업데이트하세요.</dd>
+  <dt>매칭이 안 잡혀요</dt><dd>접속자가 적을 수 있습니다. 커뮤니티에서 시간을 맞추거나 AI 대전으로 연습하세요.</dd>
+  <dt>핵 사용자를 봤어요</dt><dd><a href="#report">핵 신고</a>에 닉네임과 영상 링크를 남겨 주세요.</dd></dl></article>
+ </div></div>
+</section>
+
+<section data-view="updates" hidden>
+ <div class="pagehead"><div class="kicker">PATCH NOTES</div><h2>업데이트</h2><p class="muted">새 버전이 나오면 이곳과 다운로드 버튼에 자동으로 반영됩니다.</p></div>
+ <ul class="releases" id="releases"><li class="muted">불러오는 중…</li></ul>
 </section>
 
 <section data-view="notice" hidden>
@@ -111,7 +196,7 @@
   <input name="email" type="email" placeholder="이메일" required autocomplete="email">
   <input name="password" type="password" minlength="6" placeholder="비밀번호 (6자 이상)" required autocomplete="current-password">
   <button class="primary" id="authGo">로그인</button>
-  <button type="button" class="link" id="authSwap" hidden>계정이 없나요? 회원가입</button><p class="muted" style="margin:0;font-size:14px">현재 신규 가입을 받지 않습니다.</p>
+  <button type="button" class="link" id="authSwap">계정이 없나요? 회원가입</button>
   <p class="err" id="authErr"></p>
  </form>
 </dialog>

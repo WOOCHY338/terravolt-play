@@ -23,7 +23,22 @@ document.querySelectorAll('.dl').forEach(l => l.onclick = e => {
   if (!user) { toast('로그인한 회원만 다운로드할 수 있습니다'); setMode(false); authDlg.showModal(); return; }
   location.href = dlUrl;
 });
-fetch('https://api.github.com/repos/WOOCHY338/terravolt-play/releases/latest').then(r => r.json()).then(r => {
+let releases = null;
+const relReady = fetch('https://api.github.com/repos/WOOCHY338/terravolt-play/releases?per_page=20').then(r => r.json()).then(list => (releases = Array.isArray(list) ? list.filter(x => !x.draft) : [])).catch(() => (releases = []));
+function renderReleases() {
+  const ul = $('#releases'); ul.replaceChildren();
+  if (!releases?.length) { ul.append(el('li', 'muted', '아직 릴리스가 없습니다.')); return; }
+  releases.forEach((r, i) => {
+    const li = el('li'); const top = el('div', 'meta');
+    top.append(el('span', 'badge' + (i ? '' : ' s1'), i ? r.tag_name : r.tag_name + ' · 최신'), el('time', '', date(r.published_at)));
+    li.append(top, el('h3', '', r.name || r.tag_name));
+    const body = (r.body || '').trim(); if (body) li.append(el('p', 'body', body.replace(/^#+\s*/gm, '').replace(/\*\*/g, '')));
+    ul.append(li);
+  });
+}
+document.querySelectorAll('.toc a').forEach(a => a.onclick = e => { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+relReady.then(list => list.find(x => !x.prerelease) || list[0]).then(r => {
+  if (!r) return;
   const a = (r.assets || []).find(x => x.name.endsWith('.exe')) || (r.assets || [])[0];
   if (!a) return;
   dlUrl = a.browser_download_url;
@@ -189,6 +204,7 @@ function route() {
   if (v === 'board') loadPosts();
   if (v === 'post') loadPost(+id);
   if (v === 'report') loadReports();
+  if (v === 'updates') relReady.then(renderReleases);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route);
