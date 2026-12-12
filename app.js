@@ -3,6 +3,7 @@ const sb = createClient('https://fwrjikarvgdkxhvgeabe.supabase.co', 'sb_publisha
 const $ = s => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const date = t => new Date(t).toLocaleString('ko-KR', { year: '2-digit', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+const short = t => { const d = new Date(t), n = new Date(); return d.toDateString() === n.toDateString() ? d.toTimeString().slice(0, 5) : `${d.getFullYear() % 100}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`; };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2600); };
 let user = null, admin = false, nickname = null, board = '';
 
@@ -92,11 +93,10 @@ async function loadNotices(target, limit) {
   target.replaceChildren();
   if (!data?.length) { target.append(el('li', 'muted', '아직 공지가 없습니다.')); return; }
   for (const n of data) {
-    const li = el('li', n.pinned ? 'pin' : '');
-    const top = el('div', 'meta'); top.append(el('span', 'badge', n.category), el('time', '', date(n.created_at)));
-    li.append(top, el('strong', '', n.title));
+    const li = el('li', 'brow' + (n.pinned ? ' pin' : ''));
+    li.append(el('span', 'c-cat', n.pinned ? '필독' : n.category), el('span', 'c-title', n.title), el('time', 'c-date', short(n.created_at)));
     if (limit > 5) {
-      const body = el('p', 'body', n.body); body.hidden = true; li.append(body);
+      const body = el('p', 'body full', n.body); body.hidden = true; li.append(body);
       li.onclick = e => { if (e.target.tagName !== 'BUTTON') body.hidden = !body.hidden; };
       if (admin) { const d = el('button', 'link danger', '삭제'); d.onclick = async () => { if (confirm('이 공지를 삭제할까요?')) { await sb.from('notices').delete().eq('id', n.id); loadNotices(target, limit); } }; li.append(d); }
     }
@@ -121,10 +121,10 @@ async function loadPosts() {
   ul.replaceChildren();
   if (!data?.length) { ul.append(el('li', 'muted', '첫 글을 남겨 보세요.')); return; }
   for (const p of data) {
-    const li = el('li'), a = el('a'); a.href = '#post/' + p.id;
-    const top = el('div', 'meta'); top.append(el('span', 'badge', p.board), el('span', '', p.profiles?.nickname || '알 수 없음'), el('time', '', date(p.created_at)));
-    const t = el('strong', '', p.title); const c = p.comments?.[0]?.count; if (c) t.append(el('em', '', ` [${c}]`));
-    a.append(top, t); li.append(a); ul.append(li);
+    const li = el('li'), a = el('a', 'brow'); a.href = '#post/' + p.id;
+    const t = el('span', 'c-title', p.title); const c = p.comments?.[0]?.count; if (c) t.append(el('em', '', ` [${c}]`));
+    a.append(el('span', 'c-no', p.id), el('span', 'c-cat', p.board), t, el('span', 'c-who', p.profiles?.nickname || '-'), el('time', 'c-date', short(p.created_at)));
+    li.append(a); ul.append(li);
   }
 }
 $('#postForm').onsubmit = async e => {
