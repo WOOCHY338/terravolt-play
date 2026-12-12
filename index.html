@@ -8,9 +8,11 @@
 <meta property="og:image" content="https://terravolt.kro.kr/cover.webp">
 <link rel="icon" href="icon_64.png">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")</script>
 <header>
  <a class="brand" href="#home"><img src="logo.svg" alt="테라볼트 홈"></a>
  <nav><a href="#home">홈</a><a href="#guide">가이드</a><a href="#updates">업데이트</a><a href="#notice">공지사항</a><a href="#board">커뮤니티</a><a href="#report">핵 신고</a></nav>
+ <button id="themeBtn" type="button">다크 모드</button>
  <div class="me"><button id="loginBtn" class="ghost">로그인</button><span id="who" hidden></span></div>
 </header>
 

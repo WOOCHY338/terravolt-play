@@ -17,6 +17,12 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   $('#screen').src = b.dataset.img; $('#screen').alt = b.textContent;
 });
 
+// 테마
+const themeBtn = $('#themeBtn');
+const paintTheme = () => themeBtn.textContent = document.documentElement.dataset.theme === 'dark' ? '라이트 모드' : '다크 모드';
+themeBtn.onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = localStorage.theme = t; paintTheme(); };
+paintTheme();
+
 // 최신 릴리스 (로그인해야 다운로드)
 let dlUrl = 'https://github.com/WOOCHY338/terravolt-play/releases/latest';
 document.querySelectorAll('.dl').forEach(l => l.onclick = e => {
