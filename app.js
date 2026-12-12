@@ -37,7 +37,7 @@ $('#authForm').onsubmit = async e => {
   e.preventDefault();
   const f = new FormData(e.target), cred = { email: f.get('email').trim(), password: f.get('password') };
   const { data, error } = signup ? await sb.auth.signUp(cred) : await sb.auth.signInWithPassword(cred);
-  if (error) { $('#authErr').textContent = error.message.includes('Invalid login') ? '이메일 또는 비밀번호가 맞지 않습니다.' : error.message; return; }
+  if (error) { $('#authErr').textContent = error.message.includes('Invalid login') ? '이메일 또는 비밀번호가 맞지 않습니다.' : /signup|Signups/i.test(error.message) ? '현재 신규 가입을 받지 않습니다.' : error.message; return; }
   if (signup && !data.session) { $('#authErr').textContent = '인증 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인하세요.'; return; }
   authDlg.close(); toast('로그인했습니다');
 };
