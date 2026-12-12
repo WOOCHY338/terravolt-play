@@ -16,11 +16,17 @@ document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
   $('#screen').src = b.dataset.img; $('#screen').alt = b.textContent;
 });
 
-// 최신 릴리스
+// 최신 릴리스 (로그인해야 다운로드)
+let dlUrl = 'https://github.com/WOOCHY338/terravolt-play/releases/latest';
+document.querySelectorAll('.dl').forEach(l => l.onclick = e => {
+  e.preventDefault();
+  if (!user) { toast('로그인한 회원만 다운로드할 수 있습니다'); setMode(false); authDlg.showModal(); return; }
+  location.href = dlUrl;
+});
 fetch('https://api.github.com/repos/WOOCHY338/terravolt-play/releases/latest').then(r => r.json()).then(r => {
   const a = (r.assets || []).find(x => x.name.endsWith('.exe')) || (r.assets || [])[0];
   if (!a) return;
-  document.querySelectorAll('.dl').forEach(l => l.href = a.browser_download_url);
+  dlUrl = a.browser_download_url;
   $('#spec').textContent = `Windows 64비트 · ${r.tag_name} · ${(a.size / 1048576).toFixed(1)} MB · 다운로드 ${a.download_count.toLocaleString()}회`;
 }).catch(() => {});
 
